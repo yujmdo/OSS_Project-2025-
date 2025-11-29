@@ -1,0 +1,79 @@
+<Project Topic>
+P.S. This document was written by two Korean university students for a project assignment and is intended to receive external feedback to improve project quality.
+
+=> Generative AI–Based Household Accounting Web Service <=
+
+---
+(Project Introduction)
+This project aims to develop a web service in which users upload their expenditure statements, the data is preprocessed, and a generative AI model provides consumption pattern analysis and personalized advice.
+    - Users upload an expenditure statement (e.g., CSV)
+    - Preprocessing performed using KNIME
+    - Streamlit web service provides consumption analysis and advice via the Gemini API
+---
+(Project Goals)
+- Automatic analysis of expenditure data
+- AI‑based personalized explanation of spending patterns
+- Recommendations regarding saving and spending habits
+- Implementation of an intelligent household ledger service that automatically generates a PDF report
+---
+(Tech Stack)
+1. Gemini API
+    - Generative AI‑based consumption analysis
+    - Provides explanations and recommendations based on spending data
+2. Streamlit
+    - Web service UI
+    - File upload and visualization of analysis results
+3. KNIME
+    - Preprocessing of expenditure CSV files
+    - Data normalization and field organization
+4. OSS_Project Directory Structure
+    - [data] Card transaction data
+    - [docs] Meeting notes and development logs
+    - [src] Project source code
+---
+(Difficulties Encountered)
+1. KNIME preprocessing output breaks on the web
+    - Streamlit fails to properly load KNIME-generated CSV output
+    - Likely due to encoding or path-handling issues
+2. The service cannot run without both Python and KNIME installed on the user's PC (major issue)
+    - Current structure heavily depends on the local environment
+    - Ordinary users face high friction due to installation requirements
+3. Input must be converted to CSV before use
+    - XLS/XLSX not supported
+    - Reduces usability and accessibility
+4. KNIME workflow path dependency issues
+    - Errors occur when the KNIME workspace path changes
+    - Serious problem for reproducibility and deployment
+---
+(Ideal Direction)
+- No need for Python or KNIME installed locally; service runs directly in a web browser
+- Supports multiple input formats (CSV, XLS, XLSX, PDF) with automatic preprocessing
+- Preprocessing performed server‑side
+    => Independent of user’s local environment
+- Generative AI (Gemini) reads preprocessed data and performs:
+    1. Analysis
+    2. Recommendation generation
+    3. Chart creation
+    4. Automatic generation of final PDF report
+- Cloud‑based fully web‑integrated service
+---
+(Suggested Future Improvements)
+- To make it easier to receive expert feedback on GitHub, we would appreciate concrete improvement suggestions such as the following:
+
+1. Remove KNIME or automate it server‑side
+    - Replace KNIME dependency with Python/Pandas‑based preprocessing
+    - Or use KNIME Server/REST Integration to web‑service the workflow
+
+2. Use Streamlit Cloud / HuggingFace Spaces
+    - Allows users to use the service without local installation
+    - Server performs preprocessing and analysis after file upload
+
+3. Automatic detection and conversion of file formats
+    - Python: pandas.read_excel() → automatic CSV conversion
+    - Unified handling for all input types
+
+4. Add automatic PDF report generation
+    - Use reportlab, fpdf, or pydf to create AI‑based analysis reports
+
+5. Integrate entire analysis pipeline with Gemini
+    - Build a single pipeline covering “preprocessing + analysis + report generation”
